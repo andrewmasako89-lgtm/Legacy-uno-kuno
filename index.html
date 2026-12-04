@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101018">
+    <title>Legacy Music | Discover music</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#home" aria-label="Legacy Music home">Legacy<span> MUSIC</span></a>
+        <nav aria-label="Main navigation">
+            <a href="#discover">Discover</a>
+            <a href="#artist-area">Artists</a>
+        </nav>
+        <a class="button button-small" href="#artist-area">Upload a song</a>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <p class="eyebrow">YOUR NEXT FAVORITE SOUND</p>
+                <h1>Find your sound.<br><span>Share your song.</span></h1>
+                <p class="hero-description">Listen to independent artists and discover music worth keeping.</p>
+                <a class="button" href="#discover">Explore songs <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="record"><div class="record-center">L</div></div>
+                <div class="soundwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+        </section>
+
+        <section class="discover section" id="discover">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE COMMUNITY SOUNDS LIKE</p>
+                    <h2>Discover music</h2>
+                </div>
+                <label class="search-wrap">
+                    <span class="sr-only">Search songs or artists</span>
+                    <input type="search" id="songSearch" placeholder="Search songs or artists">
+                </label>
+            </div>
+            <div class="site-stats" aria-label="Music library statistics">
+                <div><strong id="songCount">0</strong><span>songs</span></div>
+                <div><strong id="playCount">0</strong><span>plays</span></div>
+                <div><strong id="downloadCount">0</strong><span>downloads</span></div>
+            </div>
+            <div id="songList" class="song-list" aria-live="polite"></div>
+            <p id="emptyLibrary" class="empty-state">No songs yet. Be the first artist to share one.</p>
+        </section>
+
+        <section class="artist-section section" id="artist-area">
+            <div class="artist-intro">
+                <p class="eyebrow">FOR THE PEOPLE MAKING THE MUSIC</p>
+                <h2>Your music<br>deserves to be heard.</h2>
+                <p>Create an artist profile, upload a track, and see how many times people play or download it.</p>
+                <p>Artist uploads are free. Create a profile to share your music with listeners.</p>
+            </div>
+
+            <div class="artist-card">
+                <div id="authPanel">
+                    <div class="auth-tabs" role="tablist" aria-label="Artist account">
+                        <button class="auth-tab active" id="loginTab" type="button" role="tab" aria-selected="true">Log in</button>
+                        <button class="auth-tab" id="signupTab" type="button" role="tab" aria-selected="false">Create profile</button>
+                    </div>
+                    <form id="loginForm" class="auth-form">
+                        <h3>Welcome back</h3>
+                        <label for="loginEmail">Email address</label>
+                        <input id="loginEmail" type="email" autocomplete="email" required>
+                        <label for="loginPassword">Password</label>
+                        <input id="loginPassword" type="password" autocomplete="current-password" minlength="8" required>
+                        <button class="button button-full" type="submit">Log in to your profile</button>
+                    </form>
+                    <form id="signupForm" class="auth-form hidden">
+                        <h3>Join as an artist</h3>
+                        <label for="artistName">Artist or stage name</label>
+                        <input id="artistName" type="text" maxlength="60" autocomplete="name" required>
+                        <label for="signupEmail">Email address</label>
+                        <input id="signupEmail" type="email" autocomplete="email" required>
+                        <label for="signupPassword">Create password <span class="hint">(8 characters minimum)</span></label>
+                        <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required>
+                        <button class="button button-full" type="submit">Create artist profile</button>
+                    </form>
+                    <p class="prototype-note">Prototype only: accounts and music are saved in this browser, not shared online.</p>
+                </div>
+
+                <div id="artistDashboard" class="hidden">
+                    <div class="artist-dashboard-heading">
+                        <div>
+                            <p class="eyebrow">ARTIST DASHBOARD</p>
+                            <h3>Hi, <span id="signedInName"></span></h3>
+                        </div>
+                        <button class="text-button" id="logoutButton" type="button">Log out</button>
+                    </div>
+                    <div class="artist-stats">
+                        <div><strong id="artistSongCount">0</strong><span>songs</span></div>
+                        <div><strong id="artistPlayCount">0</strong><span>plays</span></div>
+                        <div><strong id="artistDownloadCount">0</strong><span>downloads</span></div>
+                    </div>
+                    <form id="uploadForm" class="auth-form upload-form">
+                        <h3>Upload a song</h3>
+                        <label for="trackTitle">Song title</label>
+                        <input id="trackTitle" type="text" maxlength="80" required>
+                        <label for="trackGenre">Genre <span class="hint">(optional)</span></label>
+                        <input id="trackGenre" type="text" maxlength="40" placeholder="e.g. Afrobeat">
+                        <label for="trackFile">Audio file <span class="hint">(MP3, WAV, or OGG; max 25 MB)</span></label>
+                        <input id="trackFile" type="file" accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg" required>
+                        <button class="button button-full" type="submit">Submit song</button>
+                    </form>
+                    <div class="my-songs">
+                        <h3>Your songs</h3>
+                        <div id="artistSongList" class="artist-song-list"></div>
+                    </div>
+                </div>
+                <p id="appMessage" class="message" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a class="brand" href="#home">Legacy<span> MUSIC</span></a>
+        <p>Independent music, shared with everyone.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
