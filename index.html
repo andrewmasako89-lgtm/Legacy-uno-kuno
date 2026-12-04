@@ -3,13 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#303136">
+    <meta name="theme-color" content="#08111f">
     <title>Legacy Music | Discover music</title>
     <link rel="stylesheet" href="legacy-uno-kuno/style.css">
 </head>
 <body>
     <header class="site-header">
         <a class="brand" href="#home" aria-label="Legacy Music home">Legacy<span> MUSIC</span></a>
+        <form class="search-form header-search" id="searchForm" role="search">
+            <label class="search-wrap">
+                <span class="sr-only">Search songs or artists</span>
+                <input type="search" id="songSearch" placeholder="Search songs or artists">
+            </label>
+            <button class="button search-button" type="submit">Search</button>
+        </form>
         <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainMenu" aria-label="Open menu">
             <span></span><span></span><span></span>
         </button>
@@ -53,13 +60,6 @@
                     <p class="eyebrow">THE COMMUNITY SOUNDS LIKE</p>
                     <h2>Discover music</h2>
                 </div>
-                <form class="search-form" id="searchForm" role="search">
-                    <label class="search-wrap">
-                        <span class="sr-only">Search songs or artists</span>
-                        <input type="search" id="songSearch" placeholder="Search songs or artists">
-                    </label>
-                    <button class="button search-button" type="submit">Search</button>
-                </form>
             </div>
             <div class="site-stats" aria-label="Music library statistics">
                 <div><strong id="songCount">0</strong><span>songs</span></div>
@@ -98,19 +98,22 @@
             </div>
         </section>
 
-        <section class="spotlights section" aria-labelledby="spotlightsTitle">
+        <section class="song-advertising section" id="song-advertising" aria-labelledby="songAdvertisingTitle">
             <div class="section-heading">
                 <div>
-                    <p class="eyebrow">ARTISTS TO DISCOVER</p>
-                    <h2 id="spotlightsTitle">Artist spotlights</h2>
+                    <p class="eyebrow">PUT YOUR MUSIC IN THE SPOTLIGHT</p>
+                    <h2 id="songAdvertisingTitle">Promote a song</h2>
                 </div>
+                <p class="hint">A dedicated space for featured song advertisements.</p>
             </div>
-            <div class="spotlight-list">
-                <article class="spotlight-card"><span>BB</span><h3>Burna Boy</h3><p>Artist spotlight</p></article>
-                <article class="spotlight-card"><span>YM</span><h3>Yo Maps</h3><p>Artist spotlight</p></article>
-                <article class="spotlight-card"><span>C1</span><h3>Chile One</h3><p>Artist spotlight</p></article>
+            <div class="song-ad-slot">
+                <div>
+                    <p class="eyebrow">FEATURED SONG SLOT</p>
+                    <h3>Your next release could be featured here.</h3>
+                    <p>Contact us on WhatsApp to ask about advertising your song.</p>
+                </div>
+                <a class="button" href="https://wa.me/260953635431?text=Hello%20Legacy%20Music%2C%20I%20would%20like%20to%20advertise%20a%20song." target="_blank" rel="noopener noreferrer">Ask about promotion</a>
             </div>
-            <p class="hint">Spotlights are not audio uploads or endorsements. Listen to music shared here by its artists.</p>
         </section>
 
         <section class="artist-section section" id="artist-area">
@@ -202,6 +205,8 @@
                         </select>
                         <label for="releaseAt">Release date and time</label>
                         <input id="releaseAt" type="datetime-local" required>
+                        <label for="trackArtwork">Song artwork <span class="hint">(JPG, PNG, or WebP; max 5 MB)</span></label>
+                        <input id="trackArtwork" type="file" accept="image/jpeg,image/png,image/webp" required>
                         <label for="trackFile">Audio file <span class="hint">(MP3, WAV, or OGG; max 25 MB)</span></label>
                         <input id="trackFile" type="file" accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg" required>
                         <p class="prototype-note">Your release time is a request. The song stays private until an administrator approves it. Your first four submissions are free.</p>
@@ -267,9 +272,13 @@
     <footer>
         <a class="brand" href="#home">Legacy<span> MUSIC</span></a>
         <p>Independent music, shared with everyone.</p>
-        <a class="whatsapp-link" href="https://wa.me/260765479141">WhatsApp for complaints: +260765479141</a>
+        <div class="footer-contacts">
+            <a class="whatsapp-link" href="https://wa.me/260953635431">WhatsApp: +260953635431</a>
+            <a class="call-link" href="tel:+260765479141">Direct calls for fast response: 0765479141</a>
+        </div>
     </footer>
     <script src="legacy-uno-kuno/script.js"></script>
 </body>
 </html>
+
 
