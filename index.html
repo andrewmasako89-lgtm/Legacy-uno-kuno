@@ -14,8 +14,10 @@
             <span></span><span></span><span></span>
         </button>
         <nav id="mainMenu" class="main-menu" aria-label="Main navigation">
+            <a href="#recent-releases">New releases</a>
             <a href="#discover">Discover music</a>
             <a href="#artist-area">Artist login / Upload</a>
+            <a href="#admin-review">Admin review</a>
         </nav>
     </header>
 
@@ -33,16 +35,31 @@
             </div>
         </section>
 
+        <section class="recent-releases section" id="recent-releases" aria-labelledby="recentReleasesTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FRESH FROM THE COMMUNITY</p>
+                    <h2 id="recentReleasesTitle">Recently released</h2>
+                </div>
+                <p class="hint">Approved songs appear here when their release time arrives.</p>
+            </div>
+            <div id="recentReleaseList" class="release-list"></div>
+            <p id="emptyReleases" class="empty-state">No new releases yet.</p>
+        </section>
+
         <section class="discover section" id="discover">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">THE COMMUNITY SOUNDS LIKE</p>
                     <h2>Discover music</h2>
                 </div>
-                <label class="search-wrap">
-                    <span class="sr-only">Search songs or artists</span>
-                    <input type="search" id="songSearch" placeholder="Search songs or artists">
-                </label>
+                <form class="search-form" id="searchForm" role="search">
+                    <label class="search-wrap">
+                        <span class="sr-only">Search songs or artists</span>
+                        <input type="search" id="songSearch" placeholder="Search songs or artists">
+                    </label>
+                    <button class="button search-button" type="submit">Search</button>
+                </form>
             </div>
             <div class="site-stats" aria-label="Music library statistics">
                 <div><strong id="songCount">0</strong><span>songs</span></div>
@@ -102,7 +119,7 @@
                 <h2>Your music<br>deserves to be heard.</h2>
                 <p>Create an artist profile, upload a track, and see how many times people play or download it.</p>
                 <p>Your first four song submissions are free. After that, each song costs K20. Payments go to <strong>0976313106</strong> or <strong>0765479141</strong> and need admin approval before you can upload.</p>
-                <p>New songs are scheduled to appear 24 hours after submission.</p>
+                <p>Choose the exact date and time for your release. Every song is reviewed before listeners can see it.</p>
             </div>
 
             <div class="artist-card">
@@ -153,6 +170,18 @@
                         <div><strong id="artistDownloadCount">0</strong><span>downloads</span></div>
                     </div>
                     <div class="artist-profile-photo" id="artistPhotoPreview"></div>
+                    <form id="artistProfileForm" class="auth-form profile-form">
+                        <h3>Edit artist profile</h3>
+                        <label for="editArtistName">Artist or stage name</label>
+                        <input id="editArtistName" type="text" maxlength="60" required>
+                        <label for="editArtistCountry">Country</label>
+                        <input id="editArtistCountry" type="text" maxlength="60" required>
+                        <label for="editArtistState">State / province</label>
+                        <input id="editArtistState" type="text" maxlength="60" required>
+                        <label for="editArtistPhoto">Replace profile photo <span class="hint">(optional, max 5 MB)</span></label>
+                        <input id="editArtistPhoto" type="file" accept="image/*">
+                        <button class="button button-full" type="submit">Save profile changes</button>
+                    </form>
                     <div id="paymentGate" class="payment-gate hidden">
                         <h3>More uploads: K20 per song</h3>
                         <p>Send K20 to either mobile money number, then request approval from the site admin. Uploading unlocks after approval.</p>
@@ -171,9 +200,11 @@
                             <option value="no">No</option>
                             <option value="yes">Yes</option>
                         </select>
+                        <label for="releaseAt">Release date and time</label>
+                        <input id="releaseAt" type="datetime-local" required>
                         <label for="trackFile">Audio file <span class="hint">(MP3, WAV, or OGG; max 25 MB)</span></label>
                         <input id="trackFile" type="file" accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg" required>
-                        <p class="prototype-note">Your first four submissions are free. New tracks appear after 24 hours. After four uploads, payment must be approved by an administrator before you can submit another song.</p>
+                        <p class="prototype-note">Your release time is a request. The song stays private until an administrator approves it. Your first four submissions are free.</p>
                         <button class="button button-full" type="submit">Submit song</button>
                     </form>
                     <div class="my-songs">
@@ -184,13 +215,62 @@
                 <p id="appMessage" class="message" role="status" aria-live="polite"></p>
             </div>
         </section>
+
+        <section class="admin-section section" id="admin-review" aria-labelledby="adminReviewTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RELEASE MANAGEMENT</p>
+                    <h2 id="adminReviewTitle">Admin review</h2>
+                </div>
+                <p class="hint">Review submitted songs before they are published.</p>
+            </div>
+            <form id="adminLoginForm" class="admin-login-form">
+                <label for="adminPasscode">Admin passcode</label>
+                <input id="adminPasscode" type="password" autocomplete="current-password" required>
+                <button class="button" type="submit">Open review queue</button>
+            </form>
+            <div id="adminDashboard" class="hidden">
+                <div class="admin-dashboard-heading">
+                    <h3>Pending releases</h3>
+                    <button class="text-button" id="adminLogoutButton" type="button">Lock review</button>
+                </div>
+                <div id="adminQueue" class="admin-queue"></div>
+                <p class="prototype-note">Demo only: this passcode and approvals are stored in this browser and are not secure or shared. Use a server with administrator authentication before public launch.</p>
+            </div>
+        </section>
+
+        <section class="site-rating section" aria-labelledby="siteRatingTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">HELP US MAKE IT BETTER</p>
+                    <h2 id="siteRatingTitle">Rate your experience</h2>
+                </div>
+                <p class="rating-summary" id="ratingSummary">No ratings yet</p>
+            </div>
+            <form id="ratingForm" class="rating-form">
+                <label for="siteRating">Your rating</label>
+                <select id="siteRating" name="rating" required>
+                    <option value="">Choose a rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Okay</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Very poor</option>
+                </select>
+                <label for="ratingComment">Comment <span class="hint">(optional)</span></label>
+                <textarea id="ratingComment" name="comment" maxlength="500" rows="3" placeholder="Tell us what you think"></textarea>
+                <button class="button" type="submit">Submit rating</button>
+            </form>
+            <p class="complaints">For complaints by phone: <a href="tel:+0976313106">+0976313106</a></p>
+        </section>
     </main>
 
     <footer>
         <a class="brand" href="#home">Legacy<span> MUSIC</span></a>
         <p>Independent music, shared with everyone.</p>
-        <a class="whatsapp-link" href="https://wa.me/260953635431" target="_blank" rel="noopener noreferrer">WhatsApp: +260953635431</a>
+        <a class="whatsapp-link" href="tel:+0976313106">Call for complaints: +0976313106</a>
     </footer>
     <script src="legacy-uno-kuno/script.js"></script>
 </body>
 </html>
+
