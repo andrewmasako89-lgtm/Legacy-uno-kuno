@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#303136">
+    <title>Legacy Music | Discover music</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="#home" aria-label="Legacy Music home">Legacy<span> MUSIC</span></a>
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mainMenu" aria-label="Open menu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="mainMenu" class="main-menu" aria-label="Main navigation">
+            <a href="#discover">Discover music</a>
+            <a href="#artist-area">Artist login / Upload</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <p class="eyebrow">YOUR NEXT FAVORITE SOUND</p>
+                <h1>Find your sound.<br><span>Share your song.</span></h1>
+                <p class="hero-description">Listen to independent artists and discover music worth keeping.</p>
+                <a class="button" href="#discover">Explore songs <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="record"><div class="record-center">L</div></div>
+                <div class="soundwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+        </section>
+
+        <section class="discover section" id="discover">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE COMMUNITY SOUNDS LIKE</p>
+                    <h2>Discover music</h2>
+                </div>
+                <label class="search-wrap">
+                    <span class="sr-only">Search songs or artists</span>
+                    <input type="search" id="songSearch" placeholder="Search songs or artists">
+                </label>
+            </div>
+            <div class="site-stats" aria-label="Music library statistics">
+                <div><strong id="songCount">0</strong><span>songs</span></div>
+                <div><strong id="playCount">0</strong><span>plays</span></div>
+                <div><strong id="downloadCount">0</strong><span>downloads</span></div>
+            </div>
+            <div class="library-tabs" role="group" aria-label="Filter songs">
+                <button class="library-tab active" type="button" data-library-filter="all">All songs</button>
+                <button class="library-tab" type="button" data-library-filter="ai">AI-generated</button>
+            </div>
+            <div id="songList" class="song-list" aria-live="polite"></div>
+            <p id="emptyLibrary" class="empty-state">No songs yet. Be the first artist to share one.</p>
+        </section>
+
+        <section class="rankings section" aria-labelledby="rankingsTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THIS WEEK ON LEGACY</p>
+                    <h2 id="rankingsTitle">Trending this week</h2>
+                </div>
+                <p class="hint">Based on activity in the last 7 days</p>
+            </div>
+            <div class="ranking-grid">
+                <div class="ranking-panel">
+                    <h3>Most played</h3>
+                    <ol id="mostPlayedList" class="ranking-list"></ol>
+                </div>
+                <div class="ranking-panel">
+                    <h3>Most downloaded</h3>
+                    <ol id="mostDownloadedList" class="ranking-list"></ol>
+                </div>
+                <div class="ranking-panel">
+                    <h3>Most searched</h3>
+                    <ol id="mostSearchedList" class="ranking-list"></ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="spotlights section" aria-labelledby="spotlightsTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ARTISTS TO DISCOVER</p>
+                    <h2 id="spotlightsTitle">Artist spotlights</h2>
+                </div>
+            </div>
+            <div class="spotlight-list">
+                <article class="spotlight-card"><span>BB</span><h3>Burna Boy</h3><p>Artist spotlight</p></article>
+                <article class="spotlight-card"><span>YM</span><h3>Yo Maps</h3><p>Artist spotlight</p></article>
+                <article class="spotlight-card"><span>C1</span><h3>Chile One</h3><p>Artist spotlight</p></article>
+            </div>
+            <p class="hint">Spotlights are not audio uploads or endorsements. Listen to music shared here by its artists.</p>
+        </section>
+
+        <section class="artist-section section" id="artist-area">
+            <div class="artist-intro">
+                <p class="eyebrow">FOR THE PEOPLE MAKING THE MUSIC</p>
+                <h2>Your music<br>deserves to be heard.</h2>
+                <p>Create an artist profile, upload a track, and see how many times people play or download it.</p>
+                <p>Your first four song submissions are free. After that, each song costs K20. Payments go to <strong>0976313106</strong> or <strong>0765479141</strong> and need admin approval before you can upload.</p>
+                <p>New songs are scheduled to appear 24 hours after submission.</p>
+            </div>
+
+            <div class="artist-card">
+                <div id="authPanel">
+                    <div class="auth-tabs" role="tablist" aria-label="Artist account">
+                        <button class="auth-tab active" id="loginTab" type="button" role="tab" aria-selected="true">Log in</button>
+                        <button class="auth-tab" id="signupTab" type="button" role="tab" aria-selected="false">Create profile</button>
+                    </div>
+                    <form id="loginForm" class="auth-form">
+                        <h3>Welcome back</h3>
+                        <label for="loginEmail">Email address</label>
+                        <input id="loginEmail" type="email" autocomplete="email" required>
+                        <label for="loginPassword">Password</label>
+                        <input id="loginPassword" type="password" autocomplete="current-password" minlength="8" required>
+                        <button class="button button-full" type="submit">Log in to your profile</button>
+                    </form>
+                    <form id="signupForm" class="auth-form hidden">
+                        <h3>Join as an artist</h3>
+                        <label for="artistName">Artist or stage name</label>
+                        <input id="artistName" type="text" maxlength="60" autocomplete="name" required>
+                        <label for="artistPhoto">Profile photo <span class="hint">(optional, max 5 MB)</span></label>
+                        <input id="artistPhoto" type="file" accept="image/*">
+                        <label for="artistCountry">Country</label>
+                        <input id="artistCountry" type="text" maxlength="60" autocomplete="country-name" required>
+                        <label for="artistState">State / province</label>
+                        <input id="artistState" type="text" maxlength="60" autocomplete="address-level1" required>
+                        <label for="signupEmail">Email address</label>
+                        <input id="signupEmail" type="email" autocomplete="email" required>
+                        <label for="signupPassword">Create password <span class="hint">(8 characters minimum)</span></label>
+                        <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required>
+                        <button class="button button-full" type="submit">Create artist profile</button>
+                    </form>
+                    <p class="prototype-note">Prototype only: accounts, comments, and music are saved in this browser. Admin payment approval and shared publishing require a backend.</p>
+                </div>
+
+                <div id="artistDashboard" class="hidden">
+                    <div class="artist-dashboard-heading">
+                        <div>
+                            <p class="eyebrow">ARTIST DASHBOARD</p>
+                            <h3>Hi, <span id="signedInName"></span></h3>
+                            <p id="artistLocation" class="artist-location"></p>
+                        </div>
+                        <button class="text-button" id="logoutButton" type="button">Log out</button>
+                    </div>
+                    <div class="artist-stats">
+                        <div><strong id="artistSongCount">0</strong><span>songs</span></div>
+                        <div><strong id="artistPlayCount">0</strong><span>plays</span></div>
+                        <div><strong id="artistDownloadCount">0</strong><span>downloads</span></div>
+                    </div>
+                    <div class="artist-profile-photo" id="artistPhotoPreview"></div>
+                    <div id="paymentGate" class="payment-gate hidden">
+                        <h3>More uploads: K20 per song</h3>
+                        <p>Send K20 to either mobile money number, then request approval from the site admin. Uploading unlocks after approval.</p>
+                        <p class="payment-numbers"><a href="tel:0976313106">0976313106</a><a href="tel:0765479141">0765479141</a></p>
+                        <a class="button button-full" id="paymentRequestButton" href="https://wa.me/260953635431?text=Hello%20Legacy%20Music%20admin%2C%20I%20have%20paid%20K20%20for%20a%20song%20upload%20and%20would%20like%20to%20request%20approval." target="_blank" rel="noopener noreferrer">Request approval on WhatsApp</a>
+                        <p id="paymentStatus" class="prototype-note">Admin approval for uploads must still be recorded on the production server.</p>
+                    </div>
+                    <form id="uploadForm" class="auth-form upload-form">
+                        <h3>Upload a song</h3>
+                        <label for="trackTitle">Song title</label>
+                        <input id="trackTitle" type="text" maxlength="80" required>
+                        <label for="trackGenre">Genre <span class="hint">(optional)</span></label>
+                        <input id="trackGenre" type="text" maxlength="40" placeholder="e.g. Afrobeat">
+                        <label for="aiGenerated">Was this song AI-generated?</label>
+                        <select id="aiGenerated" required>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                        <label for="trackFile">Audio file <span class="hint">(MP3, WAV, or OGG; max 25 MB)</span></label>
+                        <input id="trackFile" type="file" accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg" required>
+                        <p class="prototype-note">Your first four submissions are free. New tracks appear after 24 hours. After four uploads, payment must be approved by an administrator before you can submit another song.</p>
+                        <button class="button button-full" type="submit">Submit song</button>
+                    </form>
+                    <div class="my-songs">
+                        <h3>Your songs</h3>
+                        <div id="artistSongList" class="artist-song-list"></div>
+                    </div>
+                </div>
+                <p id="appMessage" class="message" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a class="brand" href="#home">Legacy<span> MUSIC</span></a>
+        <p>Independent music, shared with everyone.</p>
+        <a class="whatsapp-link" href="https://wa.me/260953635431" target="_blank" rel="noopener noreferrer">WhatsApp: +260953635431</a>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
