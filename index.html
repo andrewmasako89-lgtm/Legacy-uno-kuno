@@ -192,26 +192,12 @@
                         <a class="button button-full" id="paymentRequestButton" href="https://wa.me/260953635431?text=Hello%20Legacy%20Music%20admin%2C%20I%20have%20paid%20K20%20for%20a%20song%20upload%20and%20would%20like%20to%20request%20approval." target="_blank" rel="noopener noreferrer">Request approval on WhatsApp</a>
                         <p id="paymentStatus" class="prototype-note">Admin approval for uploads must still be recorded on the production server.</p>
                     </div>
-                    <form id="uploadForm" class="auth-form upload-form">
-                        <h3>Upload a song</h3>
-                        <label for="trackTitle">Song title</label>
-                        <input id="trackTitle" type="text" maxlength="80" required>
-                        <label for="trackGenre">Genre <span class="hint">(optional)</span></label>
-                        <input id="trackGenre" type="text" maxlength="40" placeholder="e.g. Afrobeat">
-                        <label for="aiGenerated">Was this song AI-generated?</label>
-                        <select id="aiGenerated" required>
-                            <option value="no">No</option>
-                            <option value="yes">Yes</option>
-                        </select>
-                        <label for="releaseAt">Release date and time</label>
-                        <input id="releaseAt" type="datetime-local" required>
-                        <label for="trackArtwork">Song artwork <span class="hint">(JPG, PNG, or WebP; max 5 MB)</span></label>
-                        <input id="trackArtwork" type="file" accept="image/jpeg,image/png,image/webp" required>
-                        <label for="trackFile">Audio file <span class="hint">(MP3, WAV, or OGG; max 25 MB)</span></label>
-                        <input id="trackFile" type="file" accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg" required>
-                        <p class="prototype-note">Your release time is a request. The song stays private until an administrator approves it. Your first four submissions are free.</p>
-                        <button class="button button-full" type="submit">Submit song</button>
-                    </form>
+                  <div style="text-align:center; padding:20px;">
+  <h3>Upload a song</h3>
+  <p>Uploads go to admin for approval before publishing.</p>
+  <a href="https://forms.gle/KozjBWUPdvfA1u1t6" target="_blank" style="display:block; background:#FFD700; color:#000; padding:15px; border-radius:10px; font-weight:bold; text-decoration:none;">⬆️ Upload Song via Google Form</a>
+  <p style="font-size:13px; margin-top:10px;">You will get a confirmation after admin approves it.</p>
+</div>
                     <div class="my-songs">
                         <h3>Your songs</h3>
                         <div id="artistSongList" class="artist-song-list"></div>
