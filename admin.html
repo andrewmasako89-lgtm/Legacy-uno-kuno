@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Approve - Legacy Uno Kuno</title>
+<style>
+body{font-family:Arial;background:#111;color:#fff;padding:15px}
+input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none}
+button{background:#FFD700;color:#000;padding:14px;width:100%;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+.card{background:#222;padding:15px;border-radius:12px;margin-top:20px}
+.card img{width:100%;border-radius:10px}
+textarea{width:100%;height:180px;padding:10px;border-radius:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<h2>✅ Admin Approve Song</h2>
+<p>Paste details from Google Form Responses here.</p>
+
+<input id="artist" placeholder="Artist Name - e.g Uno Kuno">
+<input id="title" placeholder="Song Title - e.g My Son">
+<input id="cover" placeholder="Cover Art Link - Google Drive link or file name">
+<input id="mp3" placeholder="MP3 Link - Google Drive link or file name">
+<button onclick="generate()">Generate Song Card</button>
+
+<div id="preview"></div>
+<h3>Copy this code to index.html:</h3>
+<textarea id="code" readonly></textarea>
+<button onclick="copyCode()">Copy Code</button>
+
+<script>
+function generate(){
+let a=document.getElementById('artist').value;
+let t=document.getElementById('title').value;
+let c=document.getElementById('cover').value;
+let m=document.getElementById('mp3').value;
+let html=`<div class="song-card">
+<img src="${c}" style="width:100%;border-radius:10px;">
+<h3>${a} - ${t}</h3>
+<audio controls style="width:100%;"><source src="${m}" type="audio/mpeg"></audio>
+<a href="${m}" download style="display:block;background:#FFD700;color:#000;padding:10px;text-align:center;border-radius:10px;margin-top:10px;font-weight:bold;text-decoration:none;">⬇️ Download</a>
+</div>`;
+document.getElementById('preview').innerHTML='<div class="card">'+html+'</div>';
+document.getElementById('code').value=html;
+}
+function copyCode(){
+let x=document.getElementById('code');x.select();document.execCommand('copy');alert('Copied! Now paste it in index.html');
+}
+</script>
+</body>
+</html>
