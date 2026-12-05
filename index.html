@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#08111f">
-    <title>Legacy Music | Discover music</title>
+    <title>Legacy Kuno Music | Discover music</title>
     <link rel="stylesheet" href="legacy-uno-kuno/style.css">
 </head>
 <body>
-    <header class="site-header">
-        <a class="brand" href="#home" aria-label="Legacy Music home">Legacy<span> MUSIC</span></a>
+    <header class="site-header" id="home">
+        <a class="brand" href="#home" aria-label="Legacy Kuno Music home">LEGACY <span>KUNO MUSIC</span></a>
         <form class="search-form header-search" id="searchForm" role="search">
             <label class="search-wrap">
                 <span class="sr-only">Search songs or artists</span>
@@ -21,35 +21,17 @@
             <span></span><span></span><span></span>
         </button>
         <nav id="mainMenu" class="main-menu" aria-label="Main navigation">
+            <a href="#artist-area" id="menuLogin" data-menu-action="login">Log in</a>
+            <a href="#artistProfileForm" id="menuProfile" class="hidden">Profile</a>
+            <button type="button" id="menuLogout" class="hidden">Log out</button>
             <a href="#recent-releases">New releases</a>
             <a href="#discover">Discover music</a>
-            <a href="#artist-area">Artist login / Upload</a>
+            <a href="#artist-area">Artist tools</a>
             <a href="#admin-review">Admin review</a>
         </nav>
     </header>
 
     <main>
-        <section class="hero" id="home">
-            <div class="hero-copy">
-                <p class="eyebrow">YOUR NEXT FAVORITE SOUND</p>
-                <h1>Find your sound.<br><span>Share your song.</span></h1>
-                <p class="hero-description">Listen to independent artists and discover music worth keeping.</p>
-                <a class="button" href="#discover">Explore songs <span aria-hidden="true">↓</span></a>
-            </div>
-            <div class="song-card">
-<img src="iye-eheh.jpg" style="width:100%;border-radius:10px;">
-<h3>uno kuno ft jazzy rox - iye eheh</h3>
-<audio controls style="width:100%;"><source src="iye-eheh.mp3" type="audio/mpeg"></audio>
-<a href="iye-eheh.mp3" download style="display:block;background:#FFD700;color:#000;padding:10px;text-align:center;border-radius:10px;margin-top:10px;font-weight:bold;text-decoration:none;">⬇️ Download</a>
-</div>
-            <div class="hero-art" aria-hidden="true">
-                <div class="record"><div class="record-center">L</div></div>
-                <div class="soundwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-        </section>
-<div style="text-align:center; padding:20px;">
-  <a href="https://forms.gle/KozjBWUPdvfA1u1t6" target="_blank" style="display:inline-block; background:#FFD700; color:#000; padding:15px 30px; border-radius:10px; font-weight:bold; text-decoration:none; font-size:18px;">⬆️ Upload Song</a>
-</div>
         <section class="recent-releases section" id="recent-releases" aria-labelledby="recentReleasesTitle">
             <div class="section-heading">
                 <div>
@@ -60,6 +42,43 @@
             </div>
             <div id="recentReleaseList" class="release-list"></div>
             <p id="emptyReleases" class="empty-state">No new releases yet.</p>
+        </section>
+
+        <section class="rankings section" aria-labelledby="rankingsTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THIS WEEK ON LEGACY</p>
+                    <h2 id="rankingsTitle">Top 5 this week</h2>
+                </div>
+                <p class="hint">Songs and artists ranked by activity in the last 7 days</p>
+            </div>
+            <div class="ranking-grid">
+                <div class="ranking-panel">
+                    <h3>Most searched songs</h3>
+                    <ol id="mostSearchedList" class="ranking-list"></ol>
+                </div>
+                <div class="ranking-panel">
+                    <h3>Most played songs</h3>
+                    <ol id="mostPlayedList" class="ranking-list"></ol>
+                </div>
+                <div class="ranking-panel">
+                    <h3>Top artist profiles</h3>
+                    <ol id="topArtistsList" class="ranking-list"></ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">YOUR NEXT FAVORITE SOUND</p>
+                <h1>Find your sound.<br><span>Share your song.</span></h1>
+                <p class="hero-description">Listen to independent artists and discover music worth keeping.</p>
+                <a class="button" href="#discover">Explore songs <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="record"><div class="record-center">L</div></div>
+                <div class="soundwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
         </section>
 
         <section class="discover section" id="discover">
@@ -80,30 +99,6 @@
             </div>
             <div id="songList" class="song-list" aria-live="polite"></div>
             <p id="emptyLibrary" class="empty-state">No songs yet. Be the first artist to share one.</p>
-        </section>
-
-        <section class="rankings section" aria-labelledby="rankingsTitle">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">THIS WEEK ON LEGACY</p>
-                    <h2 id="rankingsTitle">Trending this week</h2>
-                </div>
-                <p class="hint">Based on activity in the last 7 days</p>
-            </div>
-            <div class="ranking-grid">
-                <div class="ranking-panel">
-                    <h3>Most played</h3>
-                    <ol id="mostPlayedList" class="ranking-list"></ol>
-                </div>
-                <div class="ranking-panel">
-                    <h3>Most downloaded</h3>
-                    <ol id="mostDownloadedList" class="ranking-list"></ol>
-                </div>
-                <div class="ranking-panel">
-                    <h3>Most searched</h3>
-                    <ol id="mostSearchedList" class="ranking-list"></ol>
-                </div>
-            </div>
         </section>
 
         <section class="song-advertising section" id="song-advertising" aria-labelledby="songAdvertisingTitle">
@@ -200,12 +195,26 @@
                         <a class="button button-full" id="paymentRequestButton" href="https://wa.me/260953635431?text=Hello%20Legacy%20Music%20admin%2C%20I%20have%20paid%20K20%20for%20a%20song%20upload%20and%20would%20like%20to%20request%20approval." target="_blank" rel="noopener noreferrer">Request approval on WhatsApp</a>
                         <p id="paymentStatus" class="prototype-note">Admin approval for uploads must still be recorded on the production server.</p>
                     </div>
-                  <div style="text-align:center; padding:20px;">
-  <h3>Upload a song</h3>
-  <p>Uploads go to admin for approval before publishing.</p>
-  <a href="https://forms.gle/KozjBWUPdvfA1u1t6" target="_blank" style="display:block; background:#FFD700; color:#000; padding:15px; border-radius:10px; font-weight:bold; text-decoration:none;">⬆️ Upload Song via Google Form</a>
-  <p style="font-size:13px; margin-top:10px;">You will get a confirmation after admin approves it.</p>
-</div>
+                    <form id="uploadForm" class="auth-form upload-form">
+                        <h3>Upload a song</h3>
+                        <label for="trackTitle">Song title</label>
+                        <input id="trackTitle" type="text" maxlength="80" required>
+                        <label for="trackGenre">Genre <span class="hint">(optional)</span></label>
+                        <input id="trackGenre" type="text" maxlength="40" placeholder="e.g. Afrobeat">
+                        <label for="aiGenerated">Was this song AI-generated?</label>
+                        <select id="aiGenerated" required>
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                        <label for="releaseAt">Release date and time</label>
+                        <input id="releaseAt" type="datetime-local" required>
+                        <label for="trackArtwork">Song artwork <span class="hint">(JPG, PNG, or WebP; max 5 MB)</span></label>
+                        <input id="trackArtwork" type="file" accept="image/jpeg,image/png,image/webp" required>
+                        <label for="trackFile">Audio file <span class="hint">(MP3, WAV, or OGG; max 25 MB)</span></label>
+                        <input id="trackFile" type="file" accept=".mp3,.wav,.ogg,audio/mpeg,audio/wav,audio/ogg" required>
+                        <p class="prototype-note">Your release time is a request. The song stays private until an administrator approves it. Your first four submissions are free.</p>
+                        <button class="button button-full" type="submit">Submit song</button>
+                    </form>
                     <div class="my-songs">
                         <h3>Your songs</h3>
                         <div id="artistSongList" class="artist-song-list"></div>
@@ -264,7 +273,7 @@
     </main>
 
     <footer>
-        <a class="brand" href="#home">Legacy<span> MUSIC</span></a>
+        <a class="brand" href="#home">LEGACY <span>KUNO MUSIC</span></a>
         <p>Independent music, shared with everyone.</p>
         <div class="footer-contacts">
             <a class="whatsapp-link" href="https://wa.me/260953635431">WhatsApp: +260953635431</a>
@@ -274,5 +283,3 @@
     <script src="legacy-uno-kuno/script.js"></script>
 </body>
 </html>
-
-
